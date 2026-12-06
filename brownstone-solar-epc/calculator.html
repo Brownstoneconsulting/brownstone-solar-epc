@@ -1,0 +1,564 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Solar &amp; PM Surya Ghar Subsidy Calculator | Brownstone Solar EPC Company</title>
+    <meta name="description" content="Calculate your exact rooftop solar system size (kW), 540W DCR panel count, roof area, PM Surya Ghar subsidy (up to ₹78,000), payback period, and download a PDF quotation." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet" />
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="./js/tailwind-config.js"></script>
+    <script src="https://unpkg.com/lucide@latest/dist/umd/lucide.min.js"></script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/jspdf/2.5.1/jspdf.umd.min.js"></script>
+    <link rel="stylesheet" href="./css/styles.css" />
+  </head>
+  <body class="flex min-h-screen flex-col bg-white text-[#334155] antialiased">
+    <!-- 1. PM SURYA GHAR TOP GOVERNMENT SCHEME BAR -->
+    <div class="border-b border-[#C89B3C]/40 bg-[#F6F8FB] text-[#0F2547]">
+      <div class="mx-auto max-w-7xl px-3 py-2 sm:px-6 lg:px-8">
+        <div class="flex flex-col gap-2 lg:flex-row lg:items-center lg:justify-between">
+          <div class="flex items-center justify-center gap-3 sm:gap-4 lg:justify-start">
+            <div class="flex items-center gap-2"><div class="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#C89B3C] bg-white shadow-sm sm:h-12 sm:w-12"><img src="./media/pm-modi.png" alt="PM Shri Narendra Modi" class="h-full w-full object-cover object-top" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="hidden h-full w-full items-center justify-center bg-[#0F2547] text-[11px] font-extrabold text-[#C89B3C]">PM</span></div><div class="leading-tight"><p class="text-[11px] font-bold text-[#0F2547] sm:text-xs">PM Shri Narendra Modi</p><p class="text-[9px] font-medium text-slate-500 sm:text-[10px]">Hon'ble Prime Minister</p></div></div>
+            <span class="h-6 w-px bg-slate-300/80 sm:h-7" aria-hidden="true"></span>
+            <div class="flex items-center gap-2"><div class="relative flex h-10 w-10 shrink-0 items-center justify-center overflow-hidden rounded-full border-2 border-[#C89B3C] bg-white shadow-sm sm:h-12 sm:w-12"><img src="./media/pralhad-joshi.jpg" alt="Shri Pralhad Joshi (MNRE)" class="h-full w-full object-cover object-top" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><span class="hidden h-full w-full items-center justify-center bg-[#0F2547] text-[10px] font-extrabold text-[#C89B3C]">MNRE</span></div><div class="leading-tight"><p class="text-[11px] font-bold text-[#0F2547] sm:text-xs">Shri Pralhad Joshi (MNRE)</p><p class="text-[9px] font-medium text-slate-500 sm:text-[10px]">Hon'ble Union Minister</p></div></div>
+          </div>
+          <div class="flex flex-wrap items-center justify-center gap-1.5 text-center sm:gap-2"><p class="text-[11px] font-semibold leading-snug text-[#0F2547] sm:text-xs"><span class="font-extrabold">PM Surya Ghar: Muft Bijli Yojana</span> — Up to <span class="font-extrabold text-[#15803D]">₹78,000 Direct Subsidy</span> &amp; <span class="font-bold text-[#15803D]">300 Units Free/Mo</span></p><span class="inline-flex shrink-0 items-center gap-1 rounded-full border border-[#15803D]/25 bg-[#ECFDF5] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wide text-[#15803D]"><i data-lucide="shield-check" class="h-3 w-3"></i> MNRE Registered Vendor</span></div>
+          <div class="flex items-center justify-center gap-2.5 sm:gap-3 lg:justify-end"><div class="flex h-9 items-center justify-center rounded-md border border-slate-200 bg-white px-2 shadow-sm sm:h-10 sm:px-2.5"><img src="./media/pm-surya-ghar-logo.png" alt="PM Surya Ghar Logo" class="h-7 w-auto object-contain sm:h-8" onerror="this.style.display='none';this.nextElementSibling.style.display='flex';" /><div class="hidden items-center gap-1.5"><span class="flex h-6 w-6 items-center justify-center rounded-full bg-[#FBF5E6] text-[10px] font-extrabold text-[#C89B3C] ring-1 ring-[#C89B3C]/40">SG</span><span class="text-[10px] font-bold uppercase tracking-wider text-[#0F2547]">Surya Ghar</span></div></div><a href="./calculator.html" class="inline-flex min-h-[36px] shrink-0 items-center gap-1.5 rounded-md bg-[#0F2547] px-3.5 py-2 text-xs font-bold text-white shadow-sm hover:bg-[#1B3A6B]">Check Subsidy <span aria-hidden="true">→</span></a></div>
+        </div>
+      </div>
+    </div>
+    <!-- 2. EDGE-TO-EDGE STICKY MAIN NAVBAR -->
+    <header id="main-navbar" class="sticky top-0 left-0 right-0 z-50 w-full border-b border-slate-200 bg-white transition-shadow duration-200">
+      <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+        <div class="flex h-16 items-center justify-between gap-3 lg:h-[74px]">
+          <a href="./index.html" class="group flex min-w-0 items-center gap-2.5 focus:outline-none sm:gap-3"><div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-[#0F2547] text-[#C89B3C] shadow-sm ring-1 ring-[#C89B3C]/30"><svg viewBox="0 0 36 36" fill="none" class="h-6 w-6" aria-hidden="true"><circle cx="18" cy="11" r="4.5" fill="#C89B3C" /><path d="M18 3V4.8M11.5 5.5L12.8 6.8M24.5 5.5L23.2 6.8M8.5 11H10.5M25.5 11H27.5" stroke="#C89B3C" stroke-width="2" stroke-linecap="round" /><path d="M6 21L10 15H26L30 21H6Z" fill="#FFFFFF" fill-opacity="0.16" stroke="#FFFFFF" stroke-width="1.6" stroke-linejoin="round" /><path d="M13.5 15L11.5 21M22.5 15L24.5 21M18 15V21M8 18H28" stroke="#FFFFFF" stroke-width="1.2" /><path d="M5 26H31" stroke="#15803D" stroke-width="2.5" stroke-linecap="round" /></svg></div><div class="truncate leading-tight"><span class="block truncate text-sm font-extrabold tracking-tight text-[#0F2547] sm:text-base lg:text-lg">BROWNSTONE <span class="text-[#C89B3C]">SOLAR</span></span><span class="block truncate text-[9px] font-semibold uppercase tracking-widest text-slate-500 sm:text-[10px]">EPC Company • Mumbai, India</span></div></a>
+          <nav class="hidden items-center gap-1 lg:flex" aria-label="Main Navigation">
+            <a href="./index.html" class="whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-[#F6F8FB] hover:text-[#0F2547]">Home</a>
+            <div class="nav-dropdown relative"><button type="button" class="nav-dropdown-btn inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-[#F6F8FB] hover:text-[#0F2547]" aria-expanded="false">About Us <i data-lucide="chevron-down" class="nav-chevron h-4 w-4 text-slate-400 transition-transform duration-150"></i></button><div class="nav-dropdown-menu absolute left-0 top-full z-50 hidden w-80 pt-3"><div class="overflow-hidden rounded-xl border border-slate-200 border-t-2 border-t-[#C89B3C] bg-white p-2 shadow-xl"><a href="./about.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Company Overview &amp; Specialization</p><p class="mt-0.5 text-xs text-slate-500">Mumbai HQ, MNRE &amp; DISCOM credentials</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a><a href="./leadership.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Leadership &amp; Vision — Ali &amp; Ayaan</p><p class="mt-0.5 text-xs text-slate-500">Technical &amp; operations leadership</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a></div></div></div>
+            <div class="nav-dropdown relative"><button type="button" class="nav-dropdown-btn inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-[#F6F8FB] hover:text-[#0F2547]" aria-expanded="false">Services <i data-lucide="chevron-down" class="nav-chevron h-4 w-4 text-slate-400 transition-transform duration-150"></i></button><div class="nav-dropdown-menu absolute left-0 top-full z-50 hidden w-80 pt-3"><div class="overflow-hidden rounded-xl border border-slate-200 border-t-2 border-t-[#C89B3C] bg-white p-2 shadow-xl"><a href="./services-residential.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Residential Rooftop Solar EPC</p><p class="mt-0.5 text-xs text-slate-500">PM Surya Ghar ₹78,000 subsidy &amp; 540W panels</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a><a href="./services-commercial.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Commercial &amp; Industrial Solar EPC</p><p class="mt-0.5 text-xs text-slate-500">40% Accelerated Depreciation &amp; 3-yr ROI</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a><a href="./services-ev-battery.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">EV Charging &amp; Battery Storage (BESS)</p><p class="mt-0.5 text-xs text-slate-500">AC/DC EV chargers &amp; LiFePO4 storage</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a><a href="./services-installation.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Installation, Net-Metering &amp; O&amp;M</p><p class="mt-0.5 text-xs text-slate-500">160 km/h wind-tested structures &amp; AMC</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a></div></div></div>
+            <div class="nav-dropdown relative"><button type="button" class="nav-dropdown-btn inline-flex items-center gap-1 whitespace-nowrap rounded-md px-3 py-2 text-sm font-semibold text-slate-600 hover:bg-[#F6F8FB] hover:text-[#0F2547]" aria-expanded="false">Industries <i data-lucide="chevron-down" class="nav-chevron h-4 w-4 text-slate-400 transition-transform duration-150"></i></button><div class="nav-dropdown-menu absolute left-0 top-full z-50 hidden w-80 pt-3"><div class="overflow-hidden rounded-xl border border-slate-200 border-t-2 border-t-[#C89B3C] bg-white p-2 shadow-xl"><a href="./industries-manufacturing.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Manufacturing &amp; Factories</p><p class="mt-0.5 text-xs text-slate-500">100 kW – 5 MW+ industrial plants</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a><a href="./industries-commercial.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Commercial Buildings, Hospitals &amp; Malls</p><p class="mt-0.5 text-xs text-slate-500">DG-synced commercial solar</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a><a href="./industries-housing.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Housing Societies &amp; Villas</p><p class="mt-0.5 text-xs text-slate-500">Common-area net metering &amp; villas</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a><a href="./industries-warehouses.html" class="group flex items-start justify-between gap-3 rounded-lg p-3 hover:bg-[#F6F8FB]"><div><p class="text-sm font-bold text-[#0F2547] group-hover:text-[#C89B3C]">Warehouses &amp; Cold Storage</p><p class="mt-0.5 text-xs text-slate-500">Zero-drill tin-shed solar</p></div><i data-lucide="arrow-right" class="mt-0.5 h-4 w-4 shrink-0 text-slate-300 group-hover:text-[#C89B3C]"></i></a></div></div></div>
+            <a href="./calculator.html" class="whitespace-nowrap rounded-md bg-[#F6F8FB] px-3 py-2 text-sm font-semibold text-[#0F2547] ring-1 ring-[#C89B3C]/30">Solar Calculator</a>
+          </nav>
+          <div class="hidden items-center gap-4 lg:flex"><a href="tel:+918652168748" class="hidden items-center gap-1.5 whitespace-nowrap text-xs font-semibold text-slate-600 hover:text-[#0F2547] xl:inline-flex"><i data-lucide="phone" class="h-3.5 w-3.5 text-[#15803D]"></i> +91 86521 68748</a><a href="./book-survey.html" class="inline-flex items-center gap-2 whitespace-nowrap rounded-md bg-[#0F2547] px-4 py-2.5 text-sm font-bold text-white shadow-sm ring-1 ring-[#C89B3C]/40 hover:bg-[#1B3A6B]"><i data-lucide="calendar-check" class="h-4 w-4 text-[#C89B3C]"></i> Book Site Survey</a></div>
+          <div class="flex shrink-0 items-center gap-2 lg:hidden"><a href="./book-survey.html" class="hidden rounded-md bg-[#0F2547] px-3.5 py-2 text-xs font-bold text-white sm:inline-flex">Book Survey</a><button type="button" id="mobile-menu-toggle" aria-label="Toggle Menu" aria-expanded="false" class="inline-flex h-11 w-11 items-center justify-center rounded-md border border-slate-200 bg-white text-[#0F2547] shadow-sm hover:bg-[#F6F8FB]"><i data-lucide="menu" id="mobile-icon-open" class="h-5 w-5"></i><i data-lucide="x" id="mobile-icon-close" class="hidden h-5 w-5"></i></button></div>
+        </div>
+      </div>
+      <div id="mobile-drawer" class="hidden max-h-[calc(100vh-4rem)] overflow-y-auto border-t border-slate-200 bg-white shadow-xl lg:hidden">
+        <div class="mx-auto max-w-7xl px-4 py-4 sm:px-6">
+          <div class="space-y-1.5">
+            <a href="./index.html" class="flex min-h-[44px] items-center rounded-md px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-[#F6F8FB]">Home</a>
+            <div class="rounded-md border border-slate-100"><button type="button" class="mobile-acc-btn flex min-h-[44px] w-full items-center justify-between px-3 py-2.5 text-left text-sm font-semibold text-[#0F2547] hover:bg-[#F6F8FB]"><span>About Us</span><i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 transition-transform"></i></button><div class="mobile-acc-panel hidden space-y-1 border-t border-slate-100 bg-[#F6F8FB] px-2 py-2"><a href="./about.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Company Overview &amp; Specialization</a><a href="./leadership.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Leadership &amp; Vision — Ali &amp; Ayaan</a></div></div>
+            <div class="rounded-md border border-slate-100"><button type="button" class="mobile-acc-btn flex min-h-[44px] w-full items-center justify-between px-3 py-2.5 text-left text-sm font-semibold text-[#0F2547] hover:bg-[#F6F8FB]"><span>Services</span><i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 transition-transform"></i></button><div class="mobile-acc-panel hidden space-y-1 border-t border-slate-100 bg-[#F6F8FB] px-2 py-2"><a href="./services-residential.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Residential Rooftop Solar EPC</a><a href="./services-commercial.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Commercial &amp; Industrial Solar EPC</a><a href="./services-ev-battery.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">EV Charging &amp; Battery Storage (BESS)</a><a href="./services-installation.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Installation, Net-Metering &amp; O&amp;M</a></div></div>
+            <div class="rounded-md border border-slate-100"><button type="button" class="mobile-acc-btn flex min-h-[44px] w-full items-center justify-between px-3 py-2.5 text-left text-sm font-semibold text-[#0F2547] hover:bg-[#F6F8FB]"><span>Industries</span><i data-lucide="chevron-down" class="h-4 w-4 text-slate-400 transition-transform"></i></button><div class="mobile-acc-panel hidden space-y-1 border-t border-slate-100 bg-[#F6F8FB] px-2 py-2"><a href="./industries-manufacturing.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Manufacturing &amp; Factories</a><a href="./industries-commercial.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Commercial Buildings, Hospitals &amp; Malls</a><a href="./industries-housing.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Housing Societies &amp; Villas</a><a href="./industries-warehouses.html" class="flex min-h-[40px] items-center rounded-md px-3 py-2 text-sm font-medium text-slate-700 hover:bg-white">Warehouses &amp; Cold Storage</a></div></div>
+          </div>
+          <div class="mt-4 space-y-2.5 border-t border-slate-200 pt-4"><a href="./calculator.html" class="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md bg-[#C89B3C] px-5 py-3 text-sm font-extrabold text-[#0F2547]"><i data-lucide="calculator" class="h-4 w-4"></i> Solar &amp; Subsidy Calculator</a><a href="./book-survey.html" class="flex min-h-[46px] w-full items-center justify-center gap-2 rounded-md bg-[#0F2547] px-5 py-3 text-sm font-bold text-white"><i data-lucide="calendar-check" class="h-4 w-4 text-[#C89B3C]"></i> Book Free Site Survey</a><a href="tel:+918652168748" class="flex min-h-[44px] items-center justify-center gap-2 rounded-md border border-slate-200 py-2.5 text-sm font-semibold text-[#0F2547]"><i data-lucide="phone" class="h-4 w-4 text-[#15803D]"></i> Call +91 86521 68748</a></div>
+        </div>
+      </div>
+    </header>
+
+    <main class="flex-1">
+      <section class="relative overflow-hidden bg-[#0F2547] py-14 text-white sm:py-16">
+        <img src="https://images.unsplash.com/photo-1509391366360-2e959784a276?auto=format&fit=crop&w=1600&q=80" alt="Solar sizing and subsidy calculator" class="absolute inset-0 h-full w-full object-cover opacity-30" />
+        <div class="absolute inset-0 bg-gradient-to-r from-[#0F2547]/95 via-[#0F2547]/85 to-[#0F2547]/50"></div>
+        <div class="relative z-10 mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <nav class="mb-4 flex items-center gap-1.5 text-xs font-medium text-slate-300" aria-label="Breadcrumb">
+            <a href="./index.html" class="hover:text-[#C89B3C]">Home</a>
+            <i data-lucide="chevron-right" class="h-3.5 w-3.5 text-slate-400"></i>
+            <span class="text-[#C89B3C]">Solar Calculator</span>
+          </nav>
+          <p class="mb-2 text-xs font-bold uppercase tracking-widest text-[#C89B3C]">Interactive Solar Sizing &amp; Subsidy Engine</p>
+          <h1 class="text-3xl font-extrabold tracking-tight text-white sm:text-4xl">Rooftop Solar &amp; PM Surya Ghar Subsidy Calculator</h1>
+          <p class="mt-3 max-w-3xl text-base leading-relaxed text-slate-200 sm:text-lg">Enter your average monthly electricity bill and DISCOM to get an instant engineering estimate of kW capacity, 540W panel count, roof area, subsidy deduction, and downloadable PDF quotation.</p>
+        </div>
+      </section>
+
+      <section class="bg-[#F6F8FB] py-12 sm:py-16">
+        <div class="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div class="grid grid-cols-1 gap-8 lg:grid-cols-12">
+            <!-- LEFT: Inputs -->
+            <div class="lg:col-span-5">
+              <div class="rounded-2xl border border-slate-200 border-t-2 border-t-[#C89B3C] bg-white p-6 shadow-sm sm:p-7">
+                <div class="flex items-center gap-2 text-[#0F2547]">
+                  <i data-lucide="calculator" class="h-5 w-5 text-[#C89B3C]"></i>
+                  <h2 class="text-lg font-extrabold">Configure Your Solar Requirement</h2>
+                </div>
+                <p class="mt-1 text-xs text-slate-500">
+                  Rate tables are isolated in <code class="rounded bg-slate-100 px-1 py-0.5 text-[11px] text-[#0F2547]">./js/solarRateConfig.js</code> for Phase 2 Excel/Sheets sync.
+                </p>
+
+                <div class="mt-6">
+                  <label class="block text-xs font-bold uppercase tracking-wider text-slate-600">Property Category</label>
+                  <div class="mt-2 grid grid-cols-2 gap-2.5">
+                    <button type="button" id="seg-res-btn" class="flex items-center justify-center gap-2 rounded-lg border border-[#0F2547] bg-[#0F2547] px-4 py-3 text-sm font-bold text-white shadow-sm transition-all">
+                      <i data-lucide="home" class="h-4 w-4 text-[#C89B3C]"></i> Residential
+                    </button>
+                    <button type="button" id="seg-com-btn" class="flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-[#F6F8FB] px-4 py-3 text-sm font-bold text-slate-700 transition-all hover:border-[#0F2547]/40">
+                      <i data-lucide="building-2" class="h-4 w-4 text-[#C89B3C]"></i> Commercial
+                    </button>
+                  </div>
+                </div>
+
+                <div class="mt-6">
+                  <div class="flex items-center justify-between gap-2">
+                    <label for="bill-input" class="text-xs font-bold uppercase tracking-wider text-slate-600">Average Monthly Bill (₹)</label>
+                    <span id="bill-display" class="text-sm font-extrabold text-[#0F2547]">₹4,500 / mo</span>
+                  </div>
+                  <div class="mt-3">
+                    <input type="range" id="bill-slider" min="1000" max="35000" step="500" value="4500" class="solar-slider w-full" aria-label="Monthly electricity bill slider" />
+                    <div class="mt-1.5 flex justify-between text-[11px] font-medium text-slate-400">
+                      <span id="slider-min-label">₹1,000</span>
+                      <span id="slider-mid-label">₹18,000</span>
+                      <span id="slider-max-label">₹35,000</span>
+                    </div>
+                  </div>
+                  <div class="relative mt-3">
+                    <span class="pointer-events-none absolute inset-y-0 left-3 flex items-center text-sm font-bold text-slate-500">₹</span>
+                    <input id="bill-input" type="number" min="500" step="500" value="4500" class="w-full rounded-md border border-slate-300 py-2.5 pl-8 pr-4 text-sm font-bold text-[#0F2547] focus:border-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#0F2547]/15" />
+                  </div>
+                </div>
+
+                <div class="mt-5">
+                  <label for="discom-select" class="block text-xs font-bold uppercase tracking-wider text-slate-600">City / Electricity DISCOM</label>
+                  <select id="discom-select" class="mt-2 w-full rounded-md border border-slate-300 bg-white px-3.5 py-2.5 text-sm font-semibold text-[#0F2547] focus:border-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#0F2547]/15"></select>
+                </div>
+
+                <div class="mt-5 grid grid-cols-1 gap-4 border-t border-slate-100 pt-5 sm:grid-cols-2">
+                  <div>
+                    <label for="cust-name" class="block text-xs font-bold uppercase tracking-wider text-slate-600">Your Name <span class="text-red-600">*</span></label>
+                    <input id="cust-name" type="text" required placeholder="e.g. Rajesh Sharma" class="mt-1.5 w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F2547] placeholder:text-slate-400 focus:border-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#0F2547]/15" />
+                  </div>
+                  <div>
+                    <label for="cust-phone" class="block text-xs font-bold uppercase tracking-wider text-slate-600">10-Digit Phone Number <span class="text-red-600">*</span></label>
+                    <input id="cust-phone" type="tel" required maxlength="14" placeholder="e.g. 9876543210" class="mt-1.5 w-full rounded-md border border-slate-300 px-3.5 py-2.5 text-sm text-[#0F2547] placeholder:text-slate-400 focus:border-[#0F2547] focus:outline-none focus:ring-2 focus:ring-[#0F2547]/15" />
+                  </div>
+                </div>
+                <div id="calc-validation-error" class="mt-3 hidden items-start gap-2 rounded-md border border-red-200 bg-red-50 px-3.5 py-2.5 text-xs font-semibold text-red-700" role="alert"></div>
+              </div>
+            </div>
+
+            <!-- RIGHT: Live Summary Card -->
+            <div class="lg:col-span-7">
+              <div class="overflow-hidden rounded-2xl border border-slate-200 bg-white shadow-md">
+                <div class="border-b-2 border-[#C89B3C] bg-[#0F2547] p-6 text-white sm:p-8">
+                  <div class="flex flex-wrap items-center justify-between gap-3">
+                    <div>
+                      <p class="text-xs font-bold uppercase tracking-widest text-[#C89B3C]">Recommended Turnkey Solar Plant</p>
+                      <h2 class="mt-1 text-3xl font-extrabold sm:text-4xl">
+                        <span id="out-kw">4 kW</span>
+                        <span id="out-system-type" class="text-lg font-semibold text-slate-300">On-Grid DCR System</span>
+                      </h2>
+                    </div>
+                    <div id="out-subsidy-badge" class="rounded-xl border border-emerald-400/30 bg-[#15803D]/25 px-4 py-2 text-right">
+                      <p class="text-[11px] font-bold uppercase tracking-wider text-emerald-300">PM Surya Ghar Subsidy</p>
+                      <p id="out-subsidy-top" class="text-xl font-extrabold text-white">₹78,000</p>
+                    </div>
+                  </div>
+
+                  <div class="mt-6 grid grid-cols-1 gap-4 border-t border-white/15 pt-6 sm:grid-cols-3">
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#C89B3C]"><i data-lucide="sun" class="h-5 w-5"></i></div>
+                      <div><p class="text-xs text-slate-300">Exact 540W Panels</p><p id="out-panels" class="text-lg font-extrabold">8 Panels</p></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-[#C89B3C]"><i data-lucide="maximize-2" class="h-5 w-5"></i></div>
+                      <div><p class="text-xs text-slate-300">Roof Area Required</p><p id="out-area" class="text-lg font-extrabold">~360 sq. ft.</p></div>
+                    </div>
+                    <div class="flex items-center gap-3">
+                      <div class="flex h-10 w-10 shrink-0 items-center justify-center rounded-lg bg-white/10 text-emerald-400"><i data-lucide="clock" class="h-5 w-5"></i></div>
+                      <div><p class="text-xs text-slate-300">Est. Payback Period</p><p id="out-payback" class="text-lg font-extrabold">2.9 Years</p></div>
+                    </div>
+                  </div>
+                </div>
+
+                <div class="p-6 sm:p-8">
+                  <div class="grid grid-cols-1 gap-6 md:grid-cols-2">
+                    <div class="rounded-xl border border-slate-200 bg-[#F6F8FB] p-5">
+                      <p class="text-xs font-bold uppercase tracking-wider text-slate-500">Turnkey Cost Breakdown</p>
+                      <div class="mt-4 space-y-3 text-sm">
+                        <div class="flex items-center justify-between"><span class="text-slate-600">Gross EPC System Cost</span><span id="out-gross" class="font-bold text-[#0F2547]">₹2,40,000</span></div>
+                        <div class="flex items-center justify-between"><span class="text-slate-600">PM Surya Ghar Subsidy (DBT)</span><span id="out-subsidy-row" class="font-bold text-[#15803D]">- ₹78,000</span></div>
+                        <div class="flex items-center justify-between border-t border-slate-200 pt-3 text-base"><span class="font-extrabold text-[#0F2547]">Net Investment</span><span id="out-net" class="text-xl font-extrabold text-[#0F2547]">₹1,62,000</span></div>
+                      </div>
+                    </div>
+                    <div class="rounded-xl border border-[#15803D]/25 bg-[#ECFDF5]/70 p-5">
+                      <p class="text-xs font-bold uppercase tracking-wider text-[#15803D]">Projected Electricity Savings</p>
+                      <div class="mt-4 space-y-3 text-sm">
+                        <div class="flex items-center justify-between"><span class="text-slate-600">Annual Savings</span><span id="out-annual-savings" class="text-lg font-extrabold text-[#15803D]">₹56,826 / yr</span></div>
+                        <div class="flex items-center justify-between"><span class="text-slate-600">Annual Generation</span><span id="out-annual-units" class="font-bold text-[#0F2547]">~5,412 Units</span></div>
+                        <div class="flex items-center justify-between border-t border-emerald-200/80 pt-3"><span class="font-bold text-[#0F2547]">25-Year Lifetime Savings</span><span id="out-lifetime" class="font-extrabold text-[#0F2547]">₹13,07,000</span></div>
+                      </div>
+                    </div>
+                  </div>
+
+                  <div class="mt-5 flex flex-wrap items-center justify-between gap-2 rounded-lg border border-slate-200 bg-white px-4 py-3 text-xs text-slate-600">
+                    <span class="inline-flex items-center gap-1.5 font-semibold text-[#0F2547]"><i data-lucide="leaf" class="h-4 w-4 text-[#15803D]"></i> Environmental Offset: <strong id="out-co2">~4.4 Tonnes CO₂ / year</strong></span>
+                    <span id="out-tariff" class="font-medium">Assumed Tariff: ₹10.5/unit</span>
+                  </div>
+
+                  <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                    <button type="button" id="download-pdf-btn" class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#0F2547] px-5 py-3.5 text-sm font-extrabold text-white shadow-sm ring-1 ring-[#C89B3C]/40 transition-colors hover:bg-[#1B3A6B]">
+                      <i data-lucide="file-down" class="h-5 w-5 text-[#C89B3C]"></i> Download Quotation PDF
+                    </button>
+                    <a id="whatsapp-quote-link" href="#" target="_blank" rel="noopener noreferrer" class="inline-flex flex-1 items-center justify-center gap-2 rounded-md bg-[#15803D] px-5 py-3.5 text-sm font-extrabold text-white shadow-sm transition-colors hover:bg-[#166534]">
+                      <i data-lucide="message-circle" class="h-5 w-5"></i> Share Estimate on WhatsApp
+                    </a>
+                  </div>
+
+                  <!-- Non-blocking PDF & Google Sheet Status Toast -->
+                  <div id="pdf-status-toast" class="mt-3 hidden items-center gap-2 rounded-lg border border-emerald-200 bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold text-[#15803D]" role="status" aria-live="polite"></div>
+
+                  <div class="mt-4 flex flex-wrap items-center justify-between gap-2 border-t border-slate-100 pt-4 text-xs text-slate-500">
+                    <span class="inline-flex items-center gap-1.5"><i data-lucide="check-circle-2" class="h-4 w-4 text-[#15803D]"></i> Includes 540W ALMM Panels, Inverter, HDG Structure &amp; Net-Metering</span>
+                    <a href="./book-survey.html" class="inline-flex items-center gap-1 font-bold text-[#0F2547] hover:text-[#C89B3C]"><i data-lucide="calendar-check" class="h-3.5 w-3.5"></i> Book Free Site Survey</a>
+                  </div>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="border-t-2 border-[#C89B3C] bg-[#0F2547] text-slate-300">
+      <div class="border-b border-white/10 bg-[#09172E]/70"><div class="mx-auto max-w-7xl px-4 py-5 sm:px-6 lg:px-8"><div class="grid grid-cols-1 gap-4 sm:grid-cols-3"><div class="flex items-center gap-3"><i data-lucide="shield-check" class="h-6 w-6 shrink-0 text-emerald-400"></i><div><p class="text-xs font-bold uppercase tracking-wider text-white">MNRE Registered EPC Vendor</p><p class="text-xs text-slate-400">PM Surya Ghar: Muft Bijli Yojana Authorized</p></div></div><div class="flex items-center gap-3"><i data-lucide="award" class="h-6 w-6 shrink-0 text-[#C89B3C]"></i><div><p class="text-xs font-bold uppercase tracking-wider text-white">ISO 9001:2015 &amp; CEIG Compliant</p><p class="text-xs text-slate-400">160 km/h Wind-Tested Engineering Standards</p></div></div><div class="flex items-center gap-3"><i data-lucide="check-circle-2" class="h-6 w-6 shrink-0 text-emerald-400"></i><div><p class="text-xs font-bold uppercase tracking-wider text-white">DISCOM Empaneled Across India</p><p class="text-xs text-slate-400">MSEDCL • Adani Electricity • Tata Power • BEST</p></div></div></div></div></div>
+      <div class="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:px-8"><div class="grid grid-cols-1 gap-10 md:grid-cols-2 lg:grid-cols-12"><div class="lg:col-span-4"><div class="flex items-center gap-2.5"><div class="flex h-9 w-9 items-center justify-center rounded-md bg-[#C89B3C] font-extrabold text-[#0F2547]">BS</div><div><p class="text-base font-extrabold tracking-tight text-white">Brownstone Solar EPC Company</p><p class="text-[11px] font-medium text-[#C89B3C]">Engineering India's Clean Power Infrastructure</p></div></div><p class="mt-4 text-sm leading-relaxed text-slate-300/90">Headquartered in Mumbai, Maharashtra, Brownstone Solar EPC Company delivers turnkey rooftop solar engineering, procurement, construction, EV charging, and battery energy storage systems across India.</p><div class="mt-5 space-y-2.5 text-sm"><div class="flex items-start gap-2.5"><i data-lucide="map-pin" class="mt-0.5 h-4 w-4 shrink-0 text-[#C89B3C]"></i><span>Unit 402, Corporate Annex, Andheri East, Mumbai, Maharashtra 400069</span></div><div class="flex items-center gap-2.5"><i data-lucide="phone" class="h-4 w-4 shrink-0 text-[#C89B3C]"></i><a href="tel:+918652168748" class="hover:text-white">+91 86521 68748</a></div><div class="flex items-center gap-2.5"><i data-lucide="mail" class="h-4 w-4 shrink-0 text-[#C89B3C]"></i><a href="mailto:projects@brownstonesolar.in" class="hover:text-white">projects@brownstonesolar.in</a></div></div></div><div class="lg:col-span-3"><h3 class="text-xs font-bold uppercase tracking-widest text-white">Solar &amp; EPC Services</h3><ul class="mt-4 space-y-2.5 text-sm"><li><a href="./services-residential.html" class="hover:text-[#C89B3C]">Residential Rooftop Solar EPC</a></li><li><a href="./services-commercial.html" class="hover:text-[#C89B3C]">Commercial &amp; Industrial Solar EPC</a></li><li><a href="./services-ev-battery.html" class="hover:text-[#C89B3C]">EV Charging &amp; Battery Storage (BESS)</a></li><li><a href="./services-installation.html" class="hover:text-[#C89B3C]">Installation, Net-Metering &amp; O&amp;M</a></li></ul></div><div class="lg:col-span-3"><h3 class="text-xs font-bold uppercase tracking-widest text-white">Industries We Serve</h3><ul class="mt-4 space-y-2.5 text-sm"><li><a href="./industries-manufacturing.html" class="hover:text-[#C89B3C]">Manufacturing &amp; Factories</a></li><li><a href="./industries-commercial.html" class="hover:text-[#C89B3C]">Commercial Buildings, Hospitals &amp; Malls</a></li><li><a href="./industries-housing.html" class="hover:text-[#C89B3C]">Housing Societies &amp; Villas</a></li><li><a href="./industries-warehouses.html" class="hover:text-[#C89B3C]">Warehouses &amp; Cold Storage</a></li></ul></div><div class="lg:col-span-2"><h3 class="text-xs font-bold uppercase tracking-widest text-white">Company &amp; Tools</h3><ul class="mt-4 space-y-2.5 text-sm"><li><a href="./about.html" class="hover:text-[#C89B3C]">About Brownstone</a></li><li><a href="./leadership.html" class="hover:text-[#C89B3C]">Leadership &amp; Vision</a></li><li><a href="./calculator.html" class="font-semibold text-[#C89B3C] hover:underline">Solar Calculator →</a></li><li><a href="./book-survey.html" class="font-semibold text-emerald-400 hover:underline">Book Site Survey →</a></li></ul></div></div></div>
+      <div class="border-t border-white/10 bg-[#09172E]"><div class="mx-auto flex max-w-7xl flex-col items-center justify-between gap-3 px-4 py-4 text-xs text-slate-400 sm:flex-row sm:px-6 lg:px-8"><p>© 2026 Brownstone Solar EPC Company. All rights reserved. Mumbai, Maharashtra, India.</p><p class="text-center sm:text-right">PM Surya Ghar: Muft Bijli Yojana Empaneled Partner • Tier-1 ALMM Compliant</p></div></div>
+    </footer>
+    <a href="https://wa.me/918652168748?text=Hello%20Brownstone%20Solar%20EPC%20Team%2C%20I%20would%20like%20to%20enquire%20about%20rooftop%20solar%20installation." target="_blank" rel="noopener noreferrer" aria-label="Chat on WhatsApp" class="fixed bottom-5 right-5 z-30 inline-flex items-center gap-2 rounded-full bg-[#15803D] px-4 py-3 text-xs font-bold text-white shadow-lg hover:bg-[#166534]"><i data-lucide="message-circle" class="h-4 w-4"></i><span class="hidden sm:inline">WhatsApp Solar Desk</span></a>
+
+    <script src="./js/solarRateConfig.js"></script>
+    <script src="./js/nav.js"></script>
+    <script>
+      (function () {
+        var cfg = window.SOLAR_RATE_CONFIG;
+        var state = {
+          segment: 'residential',
+          monthlyBill: 4500,
+          cityDiscomId: cfg.CITY_DISCOM_OPTIONS[0].id,
+        };
+        var lastEstimate = null;
+
+        var segResBtn = document.getElementById('seg-res-btn');
+        var segComBtn = document.getElementById('seg-com-btn');
+        var billSlider = document.getElementById('bill-slider');
+        var billInput = document.getElementById('bill-input');
+        var billDisplay = document.getElementById('bill-display');
+        var discomSelect = document.getElementById('discom-select');
+        var custName = document.getElementById('cust-name');
+        var custPhone = document.getElementById('cust-phone');
+
+        cfg.CITY_DISCOM_OPTIONS.forEach(function (opt) {
+          var o = document.createElement('option');
+          o.value = opt.id;
+          o.textContent = opt.label;
+          discomSelect.appendChild(o);
+        });
+
+        function updateSegmentButtons() {
+          if (state.segment === 'residential') {
+            segResBtn.className = 'flex items-center justify-center gap-2 rounded-lg border border-[#0F2547] bg-[#0F2547] px-4 py-3 text-sm font-bold text-white shadow-sm transition-all';
+            segComBtn.className = 'flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-[#F6F8FB] px-4 py-3 text-sm font-bold text-slate-700 transition-all hover:border-[#0F2547]/40';
+            billSlider.min = 1000;
+            billSlider.max = 35000;
+            billSlider.step = 500;
+            document.getElementById('slider-min-label').textContent = '₹1,000';
+            document.getElementById('slider-mid-label').textContent = '₹18,000';
+            document.getElementById('slider-max-label').textContent = '₹35,000';
+          } else {
+            segComBtn.className = 'flex items-center justify-center gap-2 rounded-lg border border-[#0F2547] bg-[#0F2547] px-4 py-3 text-sm font-bold text-white shadow-sm transition-all';
+            segResBtn.className = 'flex items-center justify-center gap-2 rounded-lg border border-slate-200 bg-[#F6F8FB] px-4 py-3 text-sm font-bold text-slate-700 transition-all hover:border-[#0F2547]/40';
+            billSlider.min = 15000;
+            billSlider.max = 500000;
+            billSlider.step = 5000;
+            document.getElementById('slider-min-label').textContent = '₹15,000';
+            document.getElementById('slider-mid-label').textContent = '₹2,50,000';
+            document.getElementById('slider-max-label').textContent = '₹5,00,000';
+          }
+        }
+
+        function renderEstimate() {
+          var est = cfg.calculateSolarEstimate({
+            segment: state.segment,
+            monthlyBillInr: state.monthlyBill,
+            cityDiscomId: state.cityDiscomId,
+          });
+          lastEstimate = est;
+
+          billDisplay.textContent = cfg.formatINR(state.monthlyBill) + ' / mo';
+          document.getElementById('out-kw').textContent = est.recommendedKw + ' kW';
+          document.getElementById('out-system-type').textContent =
+            state.segment === 'residential' ? 'On-Grid DCR System' : 'C&I Solar EPC';
+
+          var subsidyBadge = document.getElementById('out-subsidy-badge');
+          if (est.subsidyInr > 0) {
+            subsidyBadge.classList.remove('hidden');
+            document.getElementById('out-subsidy-top').textContent = cfg.formatINR(est.subsidyInr);
+          } else {
+            subsidyBadge.classList.add('hidden');
+          }
+
+          document.getElementById('out-panels').textContent = est.exactPanels540W + ' Panels';
+          document.getElementById('out-area').textContent = '~' + est.roofAreaSqFt.toLocaleString('en-IN') + ' sq. ft.';
+          document.getElementById('out-payback').textContent = est.paybackYears + ' Years';
+          document.getElementById('out-gross').textContent = cfg.formatINR(est.grossCostInr);
+          document.getElementById('out-subsidy-row').textContent =
+            est.subsidyInr > 0 ? '- ' + cfg.formatINR(est.subsidyInr) : 'N/A (40% Tax AD)';
+          document.getElementById('out-net').textContent = cfg.formatINR(est.netCostInr);
+          document.getElementById('out-annual-savings').textContent = cfg.formatINR(est.annualSavingsInr) + ' / yr';
+          document.getElementById('out-annual-units').textContent = '~' + est.annualGenerationUnits.toLocaleString('en-IN') + ' Units';
+          document.getElementById('out-lifetime').textContent = cfg.formatINR(est.lifetimeSavings25YrInr);
+          document.getElementById('out-co2').textContent = '~' + est.annualCo2OffsetTons + ' Tonnes CO₂ / year';
+          document.getElementById('out-tariff').textContent = 'Assumed Tariff: ₹' + est.tariffPerUnit + '/unit (' + est.discomLabel + ')';
+
+          var waLines = [
+            '*Solar Estimate & Quotation Request — Brownstone Solar EPC*',
+            '----------------------------------------',
+            'Name: ' + (custName.value.trim() || 'Not Provided'),
+            'Phone: ' + (custPhone.value.trim() || 'Not Provided'),
+            'Category: ' + (state.segment === 'residential' ? 'Residential (PM Surya Ghar)' : 'Commercial / Industrial'),
+            'DISCOM: ' + est.discomLabel,
+            'Monthly Bill: ' + cfg.formatINR(est.monthlyBillInr),
+            '----------------------------------------',
+            'Recommended Size: ' + est.recommendedKw + ' kW (' + est.exactPanels540W + ' × 540W Panels)',
+            'Roof Area: ~' + est.roofAreaSqFt + ' sq. ft.',
+            'Gross EPC Cost: ' + cfg.formatINR(est.grossCostInr),
+            'PM Surya Ghar Subsidy: ' + cfg.formatINR(est.subsidyInr),
+            'Net Cost: ' + cfg.formatINR(est.netCostInr),
+            'Est. Annual Savings: ' + cfg.formatINR(est.annualSavingsInr),
+            'Payback: ' + est.paybackYears + ' Years',
+          ];
+          document.getElementById('whatsapp-quote-link').href =
+            'https://wa.me/' + cfg.WHATSAPP_NUMBER + '?text=' + encodeURIComponent(waLines.join('\n'));
+        }
+
+        segResBtn.addEventListener('click', function () {
+          state.segment = 'residential';
+          if (state.monthlyBill > 35000) state.monthlyBill = 4500;
+          billInput.value = state.monthlyBill;
+          billSlider.value = state.monthlyBill;
+          updateSegmentButtons();
+          renderEstimate();
+        });
+
+        segComBtn.addEventListener('click', function () {
+          state.segment = 'commercial';
+          if (state.monthlyBill < 15000) state.monthlyBill = 75000;
+          billInput.value = state.monthlyBill;
+          billSlider.value = state.monthlyBill;
+          updateSegmentButtons();
+          renderEstimate();
+        });
+
+        billSlider.addEventListener('input', function (e) {
+          state.monthlyBill = Number(e.target.value);
+          billInput.value = state.monthlyBill;
+          renderEstimate();
+        });
+
+        billInput.addEventListener('input', function (e) {
+          state.monthlyBill = Math.max(500, Number(e.target.value) || 500);
+          billSlider.value = Math.min(Math.max(state.monthlyBill, Number(billSlider.min)), Number(billSlider.max));
+          renderEstimate();
+        });
+
+        discomSelect.addEventListener('change', function (e) {
+          state.cityDiscomId = e.target.value;
+          renderEstimate();
+        });
+
+        var validationBox = document.getElementById('calc-validation-error');
+        var statusToast = document.getElementById('pdf-status-toast');
+        var toastTimer = null;
+
+        function clearValidationError() {
+          if (validationBox) {
+            validationBox.classList.add('hidden');
+            validationBox.classList.remove('flex');
+            validationBox.textContent = '';
+          }
+        }
+
+        function showValidationError(msg, focusEl) {
+          if (validationBox) {
+            validationBox.textContent = msg;
+            validationBox.classList.remove('hidden');
+            validationBox.classList.add('flex');
+          }
+          if (focusEl && typeof focusEl.focus === 'function') {
+            focusEl.focus();
+            focusEl.scrollIntoView({ behavior: 'smooth', block: 'center' });
+          }
+        }
+
+        function showStatusToast(msg, isWarning) {
+          if (!statusToast) return;
+          statusToast.textContent = msg;
+          statusToast.className = isWarning
+            ? 'mt-3 flex items-center gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-2.5 text-xs font-bold text-amber-800'
+            : 'mt-3 flex items-center gap-2 rounded-lg border border-emerald-200 bg-[#ECFDF5] px-4 py-2.5 text-xs font-bold text-[#15803D]';
+          if (toastTimer) clearTimeout(toastTimer);
+          toastTimer = setTimeout(function () {
+            statusToast.classList.add('hidden');
+            statusToast.classList.remove('flex');
+          }, 7000);
+        }
+
+        function extractTenDigitPhone(raw) {
+          var digits = String(raw || '').replace(/\D/g, '');
+          if (digits.length === 12 && digits.indexOf('91') === 0) {
+            digits = digits.slice(2);
+          } else if (digits.length === 11 && digits.indexOf('0') === 0) {
+            digits = digits.slice(1);
+          }
+          return digits.length === 10 ? digits : null;
+        }
+
+        custName.addEventListener('input', function () {
+          clearValidationError();
+          renderEstimate();
+        });
+        custPhone.addEventListener('input', function () {
+          clearValidationError();
+          renderEstimate();
+        });
+
+        document.getElementById('download-pdf-btn').addEventListener('click', function () {
+          if (!lastEstimate) return;
+
+          var cleanName = custName.value.trim();
+          var validPhone = extractTenDigitPhone(custPhone.value);
+
+          if (!cleanName) {
+            showValidationError('Please enter your Full Name before downloading the quotation PDF.', custName);
+            return;
+          }
+          if (!validPhone) {
+            showValidationError('Please enter a valid 10-digit Indian mobile number before downloading the quotation PDF.', custPhone);
+            return;
+          }
+          clearValidationError();
+
+          if (!window.jspdf || !window.jspdf.jsPDF) {
+            window.print();
+            return;
+          }
+          var jsPDF = window.jspdf.jsPDF;
+          var doc = new jsPDF({ unit: 'pt', format: 'a4' });
+          var est = lastEstimate;
+          var todayStr = new Date().toLocaleDateString('en-IN', { day: '2-digit', month: 'short', year: 'numeric' });
+
+          doc.setFillColor(15, 37, 71);
+          doc.rect(0, 0, 595, 92, 'F');
+          doc.setTextColor(200, 155, 60);
+          doc.setFontSize(18);
+          doc.setFont('helvetica', 'bold');
+          doc.text('BROWNSTONE SOLAR EPC COMPANY', 40, 42);
+          doc.setTextColor(255, 255, 255);
+          doc.setFontSize(10);
+          doc.setFont('helvetica', 'normal');
+          doc.text('MNRE Registered EPC Vendor | ISO 9001:2015 | Mumbai, Maharashtra, India', 40, 60);
+          doc.text('WhatsApp / Desk: +91 86521 68748 | projects@brownstonesolar.in', 40, 75);
+
+          doc.setTextColor(15, 37, 71);
+          doc.setFontSize(14);
+          doc.setFont('helvetica', 'bold');
+          doc.text('PRELIMINARY SOLAR EPC QUOTATION & SUBSIDY ESTIMATE', 40, 128);
+
+          doc.setFontSize(10);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(71, 85, 105);
+          doc.text('Date: ' + todayStr, 430, 128);
+          doc.text('Prepared For: ' + cleanName, 40, 152);
+          doc.text('Contact: +91 ' + validPhone, 40, 168);
+          doc.text('Category: ' + (est.segment === 'residential' ? 'Residential (PM Surya Ghar Eligible)' : 'Commercial & Industrial'), 40, 184);
+          doc.text('City / DISCOM: ' + est.discomLabel, 40, 200);
+
+          var y = 230;
+          var rows = [
+            ['Recommended Solar Plant Capacity', est.recommendedKw + ' kW'],
+            ['Exact ' + est.panelWattage + 'Wp DCR / ALMM Solar Panels', est.exactPanels540W + ' Panels'],
+            ['Shadow-Free Roof Area Required', '~' + est.roofAreaSqFt + ' sq. ft.'],
+            ['Average Monthly Electricity Bill', cfg.formatINRAscii(est.monthlyBillInr)],
+            ['Gross Turnkey EPC Cost (Incl. GST & Net-Metering)', cfg.formatINRAscii(est.grossCostInr)],
+            ['PM Surya Ghar Government Subsidy (DBT)', est.subsidyInr > 0 ? '- ' + cfg.formatINRAscii(est.subsidyInr) : 'N/A (40% Tax AD Applies)'],
+            ['Net Customer Investment', cfg.formatINRAscii(est.netCostInr)],
+            ['Estimated Annual Solar Generation', '~' + est.annualGenerationUnits.toLocaleString('en-IN') + ' Units / Year'],
+            ['Estimated Annual Electricity Savings', cfg.formatINRAscii(est.annualSavingsInr) + ' / Year'],
+            ['Estimated Payback Period', est.paybackYears + ' Years'],
+            ['25-Year Projected Lifetime Savings', cfg.formatINRAscii(est.lifetimeSavings25YrInr)],
+          ];
+
+          rows.forEach(function (row, idx) {
+            if (idx % 2 === 0) {
+              doc.setFillColor(246, 248, 251);
+              doc.rect(40, y - 15, 515, 24, 'F');
+            }
+            doc.setTextColor(51, 65, 85);
+            doc.setFont('helvetica', idx === 6 ? 'bold' : 'normal');
+            doc.text(row[0], 50, y);
+            doc.setTextColor(idx === 5 || idx === 8 ? 21 : 15, idx === 5 || idx === 8 ? 128 : 37, idx === 5 || idx === 8 ? 61 : 71);
+            doc.setFont('helvetica', 'bold');
+            doc.text(row[1], 370, y);
+            y += 26;
+          });
+
+          y += 18;
+          doc.setTextColor(15, 37, 71);
+          doc.setFontSize(11);
+          doc.setFont('helvetica', 'bold');
+          doc.text('Turnkey EPC Scope Included:', 40, y);
+          doc.setFontSize(9.5);
+          doc.setFont('helvetica', 'normal');
+          doc.setTextColor(71, 85, 105);
+          doc.text('• ' + est.panelWattage + 'Wp Tier-1 ALMM Modules (25-Yr Performance Warranty) & Smart String Inverter', 40, y + 18);
+          doc.text('• 160 km/h Wind-Tested Hot-Dip Galvanized Mounting Structure & Waterproofing', 40, y + 34);
+          doc.text('• ACDB/DCDB with Surge Protection, 3 Chemical Earthing Pits & Lightning Arrester', 40, y + 50);
+          doc.text('• End-to-End DISCOM Net-Metering & PM Surya Ghar Subsidy Portal Filing', 40, y + 66);
+
+          doc.setFontSize(8.5);
+          doc.setTextColor(100, 116, 139);
+          doc.text('Note: Final quotation is confirmed after free on-site engineering & shadow survey by Brownstone Solar EPC Company.', 40, 790);
+
+          // 1. Trigger immediate browser download for the customer
+          doc.save('Brownstone-Solar-EPC-Quotation-' + est.recommendedKw + 'kW.pdf');
+
+          // 2. Extract Base64 PDF copy & save Lead + PDF to Google Sheet / Google Drive in background
+          var pdfBase64 = doc.output('datauristring').split(',')[1];
+          var leadPayload = {
+            name: cleanName,
+            phone: validPhone,
+            propertyType: est.segment === 'residential' ? 'Residential' : 'Commercial',
+            city: est.discomLabel,
+            monthlyBill: est.monthlyBillInr,
+            systemKw: est.recommendedKw,
+            panelCount: est.exactPanels540W,
+            grossCost: est.grossCostInr,
+            subsidy: est.subsidyInr,
+            netCost: est.netCostInr,
+            pdfBase64: pdfBase64,
+          };
+
+          showStatusToast('Quotation downloaded! Saving copy to our records...', false);
+
+          cfg.saveLeadAndPdfToSheet(leadPayload).then(function (result) {
+            if (result && result.ok) {
+              showStatusToast('Quotation downloaded & saved to our records!', false);
+            } else {
+              showStatusToast('Quotation downloaded! (Cloud sync unavailable offline — feel free to share on WhatsApp.)', true);
+            }
+          });
+        });
+
+        updateSegmentButtons();
+        renderEstimate();
+
+        // Sync live rates from Google Sheets on page load (silently falls back to defaults if offline)
+        cfg.syncLiveRates(function () {
+          renderEstimate();
+        });
+      })();
+    </script>
+  </body>
+</html>

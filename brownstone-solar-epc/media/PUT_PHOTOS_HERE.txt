@@ -1,0 +1,15 @@
+========================================================================
+BROWNSTONE SOLAR EPC — TOP GOVERNMENT SCHEME BAR PHOTOS
+========================================================================
+Drop these exact 3 image files into this folder (./media/):
+
+1. pm-modi.png            -> Portrait of PM Shri Narendra Modi
+2. pralhad-joshi.png      -> Portrait of Shri Pralhad Joshi (MNRE)
+3. pm-surya-ghar-logo.png -> PM Surya Ghar: Muft Bijli Yojana Logo
+
+(Optional) Leadership portraits for leadership.html:
+4. ali-shaikh.jpg         -> Ali Shaikh (Lead Systems Architect)
+5. ayaan-khalid.jpg       -> Sayyed Ayaan Khalid (Founder, Operations)
+
+Once placed here, refresh index.html in Chrome/Edge — they appear
+automatically across every single page!
